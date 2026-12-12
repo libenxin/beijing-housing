@@ -540,7 +540,7 @@
         '<div class="period-card-row"><span class="period-label">日期</span><span class="period-value">' + dateText + '</span></div>' +
         '<div class="period-card-row"><span class="period-label">成交面积</span><span class="period-value">' + (d.newArea > 0 ? fmtArea(d.newArea) : '-') + '</span></div>' +
         '<div class="period-card-row"><span class="period-label">成交均价</span><span class="period-value">' + (d.newArea > 0 ? fmtPrice(d.newAvg) : '-') + '</span></div>' +
-        (d.returnedCount > 0 ? '<div class="period-note">*若当天有退房房源，则成交均价无法计算，数据不准确，请勿参考</div>' : '') +
+        (d.returnedCount > 0 ? '<div class="period-note">*当天有退房房源，成交面积/均价/价格为扣除退房后的净差值，无法反映单套真实成交价，请勿参考</div>' : '') +
         '</div>';
 
       // 卡片2：成交套数--成交房源--成交价格
@@ -554,7 +554,8 @@
       var card2 = '<div class="period-card">' +
         '<div class="period-card-row"><span class="period-label">成交套数</span><span class="period-value">' + d.soldCount + '套</span></div>' +
         '<div class="period-card-row"><span class="period-label">成交房源</span><span class="period-value small-text">' + soldHouseText + '</span></div>' +
-        '<div class="period-card-row"><span class="period-label">成交价格</span><span class="period-value">' + (d.newTotalPrice > 0 ? fmtMoney(d.newTotalPrice) : '-') + '</span></div>' +
+        '<div class="period-card-row"><span class="period-label">成交价格</span><span class="period-value">' + (d.returnedCount === 0 && d.newTotalPrice > 0 ? fmtMoney(d.newTotalPrice) : '-') + '</span></div>' +
+        (d.returnedCount > 0 && d.soldCount > 0 ? '<div class="period-note">*当天既有成交又有退房，单套成交价无法拆分</div>' : '') +
         '</div>';
 
       // 卡片3：退房套数--退房房源
@@ -565,10 +566,12 @@
             return h.building + ' ' + h.houseNo + suffix;
           }).join('<br>')
         : '-';
+      // 退房面积：日度快照里已售房源面积常为 0，从本地静态 data.js 兜底回填
+      var localReturnedArea = d.returned.reduce(function(s, h){ return s + houseArea(h); }, 0);
       var card3 = '<div class="period-card">' +
         '<div class="period-card-row"><span class="period-label">退房套数</span><span class="period-value">' + d.returnedCount + '套</span></div>' +
         '<div class="period-card-row"><span class="period-label">退房房源</span><span class="period-value small-text">' + returnedText + '</span></div>' +
-        '<div class="period-card-row"><span class="period-label">退房面积</span><span class="period-value">' + (d.returnedArea > 0 ? fmtArea(d.returnedArea) : '-') + '</span></div>' +
+        '<div class="period-card-row"><span class="period-label">退房面积</span><span class="period-value">' + (localReturnedArea > 0 ? fmtArea(localReturnedArea) : '-') + '</span></div>' +
         '</div>';
 
       html += '<div class="period-day">' + card1 + card2 + card3 + '</div>';
