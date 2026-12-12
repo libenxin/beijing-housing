@@ -32,6 +32,10 @@
 
   // 已签约/已预订/已备案 3 种都算"去化"（不可售）
   var signedLike = {'已签约':true,'已预订':true,'网上联机备案':true};
+  // 强签约状态：计入已售套数/成交；已预订只算去化，不算成交
+  var strongSigned = {'已签约':true,'网上联机备案':true};
+  // 状态强度：已签约/备案 > 已预订 > 其他，用于同一房源多条冲突记录去重时保留最强状态
+  function statusRank(s){ return s === '已签约' || s === '网上联机备案' ? 2 : s === '已预订' ? 1 : 0; }
   function isSigned(h){ return !!signedLike[h.status]; }
   function statusClass(status){ return status === '已签约' || status === '网上联机备案' ? 'dealed' : status === '已预订' ? 'reserved' : status === '不可售' ? 'disabled' : ''; }
   function statusName(status){ return status === '已签约' || status === '网上联机备案' ? '已成交' : status; }
@@ -422,12 +426,16 @@
       var p = prevMap.get(h.key);
       if (p.status !== '已签约' && p.status !== '网上联机备案') newSold.push(h);
     });
-    // 退房房源：只统计已签约/备案状态的消失；已预订撤销不计入（从未算过成交），与成交口径对称。
-    // 同时要求该楼栋当天有快照记录（与爬取脚本 crawled_names 口径一致）：
+    // curBuildings：要求该楼栋当天有快照记录（与爬取脚本 crawled_names 口径一致），
     // 楼栋整栋转"已售完"后不再写入快照，若无此过滤会整栋误判为退房
     var curBuildings = new Set(cur.signedHouses.map(function(h){ return h.building; }));
+    // 退房房源：已签约/备案的房源 ① 从 cur 消失，或 ② 状态降级为已预订/可售
+    // （与 newSold 识别"已预订→已签约"升级对称；之前只判消失会漏掉状态降级的退房）
     var returned = prev.signedHouses.filter(function(h){
-      return !curMap.has(h.key) && (h.status === '已签约' || h.status === '网上联机备案') && curBuildings.has(h.building);
+      if (h.status !== '已签约' && h.status !== '网上联机备案') return false;
+      if (!curBuildings.has(h.building)) return false;
+      var c = curMap.get(h.key);
+      return !c || (c.status !== '已签约' && c.status !== '网上联机备案');
     });
 
     // 成交套数/面积/均价：用 daily_project_snapshots 首页权威数据，按加权平均计算新增成交均价
@@ -923,6 +931,14 @@
   }
 
   function buildSnapshot(day, rows){
+    // 同一 house_key 可能因爬虫重复写入产生多条冲突状态记录，按 house_key 去重，保留最强签约状态
+    var seen = new Map();
+    (rows || []).forEach(function(r){
+      var k = r.house_key;
+      var old = seen.get(k);
+      if (!old || statusRank(r.status) > statusRank(old.status)) seen.set(k, r);
+    });
+    var deduped = Array.from(seen.values());
     return {
       savedAt: day.extracted_at || day.snapshot_date,
       snapshotDate: day.snapshot_date,
@@ -931,7 +947,7 @@
         signedArea: Number(day.signed_area) || 0,
         avgPrice: Number(day.avg_price) || 0
       },
-      signedHouses: (rows || []).filter(function(r){ return !!signedLike[r.status]; }).map(function(r){
+      signedHouses: deduped.filter(function(r){ return !!signedLike[r.status]; }).map(function(r){
         return {
           key: r.house_key,
           building: r.building || '',
