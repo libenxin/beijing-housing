@@ -653,6 +653,48 @@ window.PROJECTS_INDEX = [
     avgPrice: 78079.12,
     dataFile: 'assets/jiatang_jiayuan-data.js',
     hasFullData: true
+  },
+  {
+    code: 'dongyan_heyuan_1',
+    name: '东晏和园-1',
+    marketingName: '紫京宸园',
+    district: '朝阳区',
+    location: '四五环之间',
+    permitNo: '京房售证字(2025)110号',
+    permitDate: '2025-09-26',
+    developer: '北京兴昶房地产开发有限公司',
+    address: '朝阳区平房乡黄杉木店平房区城中村改造项目2107-03地块',
+    buildingCount: 9,
+    houseCount: 559,
+    signedCount: 346,
+    reservedCount: 10,
+    filedCount: 344,
+    sellThroughCount: 356,
+    fullSignedCount: 346,
+    avgPrice: 95902.26,
+    dataFile: 'assets/dongyan_heyuan_1-data.js',
+    hasFullData: true
+  },
+  {
+    code: 'dongyan_heyuan_2',
+    name: '东晏和园-2',
+    marketingName: '紫京宸园',
+    district: '朝阳区',
+    location: '四五环之间',
+    permitNo: '京房售证字(2025)123号',
+    permitDate: '2025-10-30',
+    developer: '北京兴昶房地产开发有限公司',
+    address: '朝阳区平房乡黄杉木店平房区城中村改造项目2107-03地块',
+    buildingCount: 6,
+    houseCount: 254,
+    signedCount: 138,
+    reservedCount: 2,
+    filedCount: 137,
+    sellThroughCount: 140,
+    fullSignedCount: 138,
+    avgPrice: 97900.76,
+    dataFile: 'assets/dongyan_heyuan_2-data.js',
+    hasFullData: true
   }
 ];
 

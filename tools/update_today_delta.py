@@ -84,6 +84,8 @@ PROJECTS = [
     {"code": "huanyi_jiayuan", "name": "寰逸佳苑", "pid": "8176578"},
     {"code": "guanjing_jiayuan", "name": "观璟嘉园", "pid": "8102295"},
     {"code": "jiatang_jiayuan", "name": "嘉棠家苑", "pid": "8157580"},
+    {"code": "dongyan_heyuan_1", "name": "东晏和园-1", "pid": "8104579"},
+    {"code": "dongyan_heyuan_2", "name": "东晏和园-2", "pid": "8120854"},
 ]
 
 
