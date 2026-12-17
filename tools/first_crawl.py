@@ -200,7 +200,7 @@ def parse_buildings(html):
 def get_building_list(pid, system_id="2", retries=8):
     url = f"{BASE}/eportal/ui?pageId=411612&systemId={system_id}&srcId=1&id={pid}&rowcount=30"
     for i in range(retries):
-        html = fetch_retry(url, retries=1, label="楼栋列表", min_len=20000, require_marker="pageId=320833")
+        html = fetch_retry(url, retries=1, label="楼栋列表", min_len=10000, require_marker="pageId=320833")
         if html is None:
             time.sleep(3 + i * 2)
             continue

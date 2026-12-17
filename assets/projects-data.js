@@ -695,6 +695,48 @@ window.PROJECTS_INDEX = [
     avgPrice: 97900.76,
     dataFile: 'assets/dongyan_heyuan_2-data.js',
     hasFullData: true
+  },
+  {
+    code: 'puyu_jiayuan_1',
+    name: '璞樾家园-1',
+    marketingName: '璞樾',
+    district: '朝阳区',
+    location: '四五环之间',
+    permitNo: '京房售证字(2025)115号',
+    permitDate: '2025-09-27',
+    developer: '北京茂越置业有限公司',
+    address: '朝阳区平房乡黄杉木店平房区城中村改造项目2107-01地块',
+    buildingCount: 6,
+    houseCount: 308,
+    signedCount: 244,
+    reservedCount: 0,
+    filedCount: 243,
+    sellThroughCount: 244,
+    fullSignedCount: 244,
+    avgPrice: 100024.12,
+    dataFile: 'assets/puyu_jiayuan_1-data.js',
+    hasFullData: true
+  },
+  {
+    code: 'puyu_jiayuan_2',
+    name: '璞樾家园-2',
+    marketingName: '璞樾',
+    district: '朝阳区',
+    location: '四五环之间',
+    permitNo: '京房售证字(2025)126号',
+    permitDate: '2025-11-01',
+    developer: '北京茂越置业有限公司',
+    address: '朝阳区平房乡黄杉木店平房区城中村改造项目2107-01地块',
+    buildingCount: 2,
+    houseCount: 102,
+    signedCount: 90,
+    reservedCount: 0,
+    filedCount: 88,
+    sellThroughCount: 90,
+    fullSignedCount: 90,
+    avgPrice: 98777.87,
+    dataFile: 'assets/puyu_jiayuan_2-data.js',
+    hasFullData: true
   }
 ];
 
